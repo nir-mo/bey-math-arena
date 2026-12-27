@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { resolveBattle, chargePerCorrect, LUCK_MAX } from './battle';
-import { beyParts, beyOpponents, partsPower, isBeyOpponentUnlocked, questionConfig, STARTER_PARTS, SLOT_INFO, BeySlot } from './data';
+import { resolveBattle, chargePerCorrect, starsFor, LUCK_MAX } from './battle';
+import { beyParts, beyOpponents, partsPower, isBeyOpponentUnlocked, questionRange, winPoints, STARTER_PARTS, SLOT_INFO, BeySlot } from './data';
 
 describe('resolveBattle', () => {
   it('ties go to the player', () => {
@@ -29,6 +29,16 @@ describe('beyblade catalog', () => {
     }
   });
 
+  it('within a slot, paying more always buys more power', () => {
+    for (const slot of Object.keys(SLOT_INFO) as BeySlot[]) {
+      const parts = beyParts.filter(p => p.slot === slot);
+      for (let i = 1; i < parts.length; i++) {
+        expect(parts[i].price).toBeGreaterThan(parts[i - 1].price);
+        expect(parts[i].power).toBeGreaterThan(parts[i - 1].power);
+      }
+    }
+  });
+
   it('opponents get progressively stronger', () => {
     for (let i = 1; i < beyOpponents.length; i++) {
       expect(beyOpponents[i].power).toBeGreaterThan(beyOpponents[i - 1].power);
@@ -41,34 +51,58 @@ describe('beyblade catalog', () => {
 });
 
 describe('difficulty scaling', () => {
-  it('questions keep the base difficulty on the first opponent', () => {
-    const qc = questionConfig(0, [1, 10]);
-    expect(qc.range).toEqual([1, 10]);
-    expect(qc.equationLength).toBe(2);
+  it('questions start small and grow very gently toward the parent max', () => {
+    expect(questionRange(0, [0, 50])).toEqual([0, 5]);
+    expect(questionRange(5, [0, 50])).toEqual([0, 15]);
+    expect(questionRange(30, [0, 50])).toEqual([0, 50]); // capped at parent max
   });
 
-  it('questions get bigger and longer on later opponents', () => {
-    const qc = questionConfig(12, [1, 10]);
-    expect(qc.range).toEqual([1, 34]);
-    expect(qc.equationLength).toBe(4);
+  it('never exceeds the parent range', () => {
+    expect(questionRange(10, [0, 20])).toEqual([0, 20]);
+    expect(questionRange(0, [20, 50])).toEqual([20, 20]); // min respected
   });
 
-  it('harder questions charge more per correct answer', () => {
+  it('later opponents charge more per correct answer', () => {
     expect(chargePerCorrect(0)).toBe(3);
-    expect(chargePerCorrect(4)).toBe(4);
-    expect(chargePerCorrect(12)).toBe(6);
+    expect(chargePerCorrect(4)).toBe(5);
+    expect(chargePerCorrect(beyOpponents.length - 1)).toBe(25);
   });
 
-  it('Zeus is beatable with top parts and a full charge', () => {
+  it('stronger opponents pay more, and the weakest rematch pays least of all', () => {
+    expect(winPoints(0, true)).toBe(30);
+    expect(winPoints(20, true)).toBe(130);
+    expect(winPoints(0, false)).toBe(10);
+    expect(winPoints(20, false)).toBe(50);
+    for (let tier = 0; tier < beyOpponents.length; tier++) {
+      // a first victory always beats rematching anything weaker
+      expect(winPoints(tier, true)).toBeGreaterThan(winPoints(tier, false));
+      // rematch pay grows with strength: farming the weakest enemy pays least
+      if (tier > 0) expect(winPoints(tier, false)).toBeGreaterThan(winPoints(tier - 1, false));
+    }
+  });
+
+  it('every opponent is beatable with top parts and a full charge', () => {
     const bestParts = (['blade', 'disc', 'tip'] as BeySlot[]).map(slot =>
       beyParts.filter(p => p.slot === slot).sort((a, b) => b.power - a.power)[0].id,
     );
-    const zeus = beyOpponents[beyOpponents.length - 1];
-    const tier = beyOpponents.length - 1;
-    const fullCharge = 3 * chargePerCorrect(tier); // 3 questions, all correct
-    // Average luck for both sides: the kid should be favored
-    const r = resolveBattle(partsPower(bestParts), fullCharge, zeus.power, () => 0.5);
-    expect(r.playerWins).toBe(true);
+    // Average luck for both sides: the kid should always be favored
+    for (let tier = 0; tier < beyOpponents.length; tier++) {
+      const fullCharge = 3 * chargePerCorrect(tier); // 3 questions, all correct
+      const r = resolveBattle(partsPower(bestParts), fullCharge, beyOpponents[tier].power, () => 0.5);
+      expect(r.playerWins, beyOpponents[tier].id).toBe(true);
+    }
+  });
+});
+
+describe('starsFor', () => {
+  it('maps correct answers to 0-3 map stars', () => {
+    expect(starsFor(3, 3)).toBe(3);
+    expect(starsFor(2, 3)).toBe(2);
+    expect(starsFor(1, 3)).toBe(1);
+    expect(starsFor(0, 3)).toBe(0);
+    expect(starsFor(3, 4)).toBe(2);
+    expect(starsFor(4, 4)).toBe(3);
+    expect(starsFor(0, 0)).toBe(0);
   });
 });
 
@@ -87,5 +121,13 @@ describe('opponent unlocking', () => {
     expect(isBeyOpponentUnlocked(zeusIndex, allButZeus, 2000)).toBe(true);
     // points alone are not enough — the path still matters
     expect(isBeyOpponentUnlocked(zeusIndex, [], 2000)).toBe(false);
+  });
+
+  it('Chaos Dragon God needs 5000 lifetime BP on top of the path', () => {
+    const lastIndex = beyOpponents.length - 1;
+    expect(beyOpponents[lastIndex].id).toBe('chaos-dragon-god');
+    const pathDone = [beyOpponents[lastIndex - 1].id];
+    expect(isBeyOpponentUnlocked(lastIndex, pathDone, 4999)).toBe(false);
+    expect(isBeyOpponentUnlocked(lastIndex, pathDone, 5000)).toBe(true);
   });
 });

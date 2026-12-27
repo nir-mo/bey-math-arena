@@ -21,6 +21,7 @@ interface GameState {
   ownedBeyParts: string[];
   equippedBeyParts: BeyEquipped;
   defeatedBeyOpponents: string[];
+  beyStars: Record<string, number>; // best math stars (0-3) per opponent
   settings: GameSettings;
 }
 
@@ -32,9 +33,10 @@ const defaultState: GameState = {
   ownedBeyParts: Object.values(STARTER_PARTS),
   equippedBeyParts: { ...STARTER_PARTS },
   defeatedBeyOpponents: [],
+  beyStars: {},
   settings: {
-    beyOperations: ['addition'],
-    beyNumberRange: [1, 10],
+    beyOperations: ['addition', 'subtraction'],
+    beyNumberRange: [0, 50],
     beyQuestionsPerBattle: 3,
   },
 };
@@ -48,6 +50,7 @@ const load = (): GameState => {
       ...defaultState,
       ...parsed,
       equippedBeyParts: { ...defaultState.equippedBeyParts, ...(parsed.equippedBeyParts ?? {}) },
+      beyStars: parsed.beyStars ?? {},
       settings: { ...defaultState.settings, ...(parsed.settings ?? {}) },
     };
   } catch {
@@ -95,6 +98,14 @@ export const useGameState = () => {
     );
   }, []);
 
+  const recordBeyStars = useCallback((opponentId: string, stars: number) => {
+    setState(prev =>
+      stars > (prev.beyStars[opponentId] ?? 0)
+        ? { ...prev, beyStars: { ...prev.beyStars, [opponentId]: Math.min(3, stars) } }
+        : prev,
+    );
+  }, []);
+
   const defeatBeyOpponent = useCallback((opponentId: string) => {
     setState(prev =>
       prev.defeatedBeyOpponents.includes(opponentId)
@@ -116,6 +127,7 @@ export const useGameState = () => {
     addBeyPoints,
     buyBeyPart,
     equipBeyPart,
+    recordBeyStars,
     defeatBeyOpponent,
     updateSettings,
     resetProgress,

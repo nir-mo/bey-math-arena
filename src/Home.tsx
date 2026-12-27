@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { BeyTop } from '@/beyblade/BeyTop';
-import { beyOpponents, getBeyPart, partsPower } from '@/beyblade/data';
+import { beyOpponents, beyParts, getBeyPart, partsPower } from '@/beyblade/data';
 import { BeyEquipped } from '@/hooks/useGameState';
 import { Lock, Trophy, Wrench, Zap } from 'lucide-react';
 import '@/beyblade/bey.css';
@@ -8,11 +8,12 @@ import '@/beyblade/bey.css';
 interface HomeProps {
   beyPoints: number;
   defeatedCount: number;
+  ownedPartsCount: number;
   equippedBeyParts: BeyEquipped;
   onNavigate: (screen: 'map' | 'workshop' | 'settings') => void;
 }
 
-export const Home = ({ beyPoints, defeatedCount, equippedBeyParts, onNavigate }: HomeProps) => {
+export const Home = ({ beyPoints, defeatedCount, ownedPartsCount, equippedBeyParts, onNavigate }: HomeProps) => {
   const bladePart = getBeyPart(equippedBeyParts.blade);
   const myPower = partsPower([equippedBeyParts.blade, equippedBeyParts.disc, equippedBeyParts.tip]);
 
@@ -49,6 +50,9 @@ export const Home = ({ beyPoints, defeatedCount, equippedBeyParts, onNavigate }:
         </div>
         <div className="bg-white/10 rounded-full px-4 py-2 font-black flex items-center gap-1.5">
           ⚙️ {myPower}
+        </div>
+        <div className="bg-white/10 rounded-full px-4 py-2 font-black flex items-center gap-1.5">
+          🛠️ {ownedPartsCount}/{beyParts.length}
         </div>
       </div>
 

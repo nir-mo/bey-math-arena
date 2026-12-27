@@ -1,14 +1,14 @@
 import { useCallback, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { BeyTop } from './BeyTop';
-import { BeyOpponent, beyOpponents, getBeyPart, partsPower, questionConfig, BEY_WIN_POINTS, BEY_LOSS_POINTS } from './data';
+import { BeyOpponent, beyOpponents, getBeyPart, partsPower, questionRange } from './data';
 import { BeyEquipped, GameSettings } from '@/hooks/useGameState';
 import {
   generateBattleEquation,
   generateNumberCards,
   BattleEquation,
 } from '@/lib/battleEquationGenerator';
-import { resolveBattle, BattleResult, chargePerCorrect } from './battle';
+import { resolveBattle, BattleResult, chargePerCorrect, starsFor } from './battle';
 import { ArrowLeft, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import './bey.css';
@@ -17,10 +17,11 @@ interface BeyBattleScreenProps {
   opponent: BeyOpponent;
   equippedBeyParts: BeyEquipped;
   settings: GameSettings;
-  onBattleEnd: (won: boolean) => void;
+  winReward: number;
+  isRematch: boolean;
+  onBattleEnd: (won: boolean, stars: number) => void;
   onBack: () => void;
   onPlaySuccess: () => void;
-  onPlayMistake: () => void;
   onPlayLaunch: () => void;
   onPlayClash: () => void;
 }
@@ -33,10 +34,11 @@ export const BeyBattleScreen = ({
   opponent,
   equippedBeyParts,
   settings,
+  winReward,
+  isRematch,
   onBattleEnd,
   onBack,
   onPlaySuccess,
-  onPlayMistake,
   onPlayLaunch,
   onPlayClash,
 }: BeyBattleScreenProps) => {
@@ -49,34 +51,41 @@ export const BeyBattleScreen = ({
   const [result, setResult] = useState<BattleResult | null>(null);
   const [countdown, setCountdown] = useState<string | null>(null);
   const timersRef = useRef<number[]>([]);
+  // Snapshot reward and perfect-charge when the battle launches: winning marks
+  // the opponent defeated, which flips isRematch-derived props mid-result-screen.
+  const earnedRef = useRef(winReward);
+  const perfectRef = useRef(false);
+  const starsRef = useRef(0);
 
-  const totalQuestions = Math.max(1, settings.beyQuestionsPerBattle);
+  // Rematches against an already-beaten opponent ask one extra question
+  const totalQuestions = Math.max(1, settings.beyQuestionsPerBattle) + (isRematch ? 1 : 0);
   const myPower = partsPower([equippedBeyParts.blade, equippedBeyParts.disc, equippedBeyParts.tip]);
   const bladePart = getBeyPart(equippedBeyParts.blade);
   const bladeColor = bladePart?.color ?? '#ef4444';
   const discColor = getBeyPart(equippedBeyParts.disc)?.color ?? '#9ca3af';
   const tipColor = getBeyPart(equippedBeyParts.tip)?.color ?? '#22c55e';
 
-  // Later opponents ask harder questions, and each correct answer charges more
+  // Later opponents use bigger numbers and reward more charge per correct answer
   const tier = Math.max(0, beyOpponents.findIndex(o => o.id === opponent.id));
   const perCorrect = chargePerCorrect(tier);
-  const qc = questionConfig(tier, settings.beyNumberRange);
+  const range = questionRange(tier, settings.beyNumberRange);
 
   const later = (fn: () => void, ms: number) => {
     timersRef.current.push(window.setTimeout(fn, ms));
   };
 
   const newQuestion = useCallback(() => {
+    // Always two elements; the generator never produces negative results
     const eq = generateBattleEquation({
       operations: settings.beyOperations,
-      equationLength: qc.equationLength,
-      numberRange: qc.range,
+      equationLength: 2,
+      numberRange: range,
       maxBlanks: 1,
     });
     setEquation(eq);
-    setOptions(generateNumberCards([eq.blanks[0].correctValue], qc.range, 4));
+    setOptions(generateNumberCards([eq.blanks[0].correctValue], range, 4));
     setPicked(null);
-  }, [settings.beyOperations, qc.equationLength, qc.range]);
+  }, [settings.beyOperations, range[0], range[1]]);
 
   const startCharge = () => {
     setQIndex(0);
@@ -86,6 +95,9 @@ export const BeyBattleScreen = ({
   };
 
   const launch = (finalCorrect: number) => {
+    earnedRef.current = winReward;
+    perfectRef.current = finalCorrect === totalQuestions;
+    starsRef.current = starsFor(finalCorrect, totalQuestions);
     const battleResult = resolveBattle(myPower, finalCorrect * perCorrect, opponent.power);
     setResult(battleResult);
     setPhase('launch');
@@ -97,7 +109,7 @@ export const BeyBattleScreen = ({
     later(onPlayClash, 3500);
     later(() => {
       setPhase('result');
-      onBattleEnd(battleResult.playerWins);
+      onBattleEnd(battleResult.playerWins, starsRef.current);
     }, 4200);
   };
 
@@ -109,8 +121,6 @@ export const BeyBattleScreen = ({
     if (isCorrect) {
       setCorrectCount(newCorrect);
       onPlaySuccess();
-    } else {
-      onPlayMistake();
     }
     later(() => {
       if (qIndex + 1 >= totalQuestions) {
@@ -137,6 +147,9 @@ export const BeyBattleScreen = ({
 
   const charge = correctCount * perCorrect;
   const correctValue = equation?.blanks[0].correctValue;
+  // Without the math charge, would he have lost? Then math made the win.
+  const mathWonIt = result?.playerWins && result.playerScore - charge < result.opponentScore;
+  const perfectCharge = perfectRef.current;
 
   return (
     <div className="min-h-screen p-4 pb-16 bg-gradient-to-b from-slate-900 via-slate-800 to-indigo-950 text-white overflow-hidden">
@@ -235,7 +248,7 @@ export const BeyBattleScreen = ({
         <div className="max-w-md mx-auto text-center mt-2">
           {phase === 'result' && (
             <div className="relative text-4xl font-black mb-2 bey-pop">
-              {result.playerWins ? '🏆 YOU WIN!' : '💥 You lost...'}
+              {result.playerWins ? '🏆 YOU WIN!' : '😮 So close!'}
               {result.playerWins && (
                 <>
                   <span className="absolute -left-2 top-0 text-3xl bey-spark">🎉</span>
@@ -339,12 +352,35 @@ export const BeyBattleScreen = ({
                 </div>
               </div>
 
+              {/* Math stars — these go on the map, win or lose */}
+              <div className="flex justify-center gap-2 mb-2">
+                {[0, 1, 2].map(i => (
+                  <span
+                    key={i}
+                    className={cn('text-4xl', i < starsRef.current ? 'bey-pop drop-shadow-[0_0_8px_rgba(250,204,21,0.9)]' : 'opacity-25 grayscale')}
+                    style={i < starsRef.current ? { animationDelay: `${i * 0.25}s`, animationFillMode: 'backwards' } : undefined}
+                  >
+                    ⭐
+                  </span>
+                ))}
+              </div>
+
+              {result.playerWins && perfectCharge && (
+                <p className="text-lg font-black text-orange-400 mb-1 bey-pop">🔥 PERFECT MATH CHARGE!</p>
+              )}
+              {mathWonIt && (
+                <p className="text-lg font-black text-yellow-300 mb-1 bey-pop">🧠⚡ Your math won this battle!</p>
+              )}
               <p className="mb-1 italic text-white/80">
                 {result.playerWins ? `"${opponent.defeatLine}"` : `"${opponent.catchphrase}"`}
               </p>
-              <p className={cn('text-3xl font-black mb-5 bey-pop', result.playerWins ? 'text-green-400' : 'text-red-400')}>
-                {result.playerWins ? `+${BEY_WIN_POINTS} BP!` : `-${BEY_LOSS_POINTS} BP`}
-              </p>
+              {result.playerWins ? (
+                <p className="text-3xl font-black mb-5 bey-pop text-green-400">+{earnedRef.current} BP!</p>
+              ) : (
+                <p className="text-xl font-black mb-5 bey-pop text-sky-300">
+                  💪 No BP lost — charge up and try again!
+                </p>
+              )}
 
               <div className="flex justify-center gap-3">
                 <Button size="lg" className="bg-yellow-500 hover:bg-yellow-400 text-black font-black" onClick={playAgain}>

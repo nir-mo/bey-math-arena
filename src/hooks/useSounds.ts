@@ -1,12 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  playSuccessSfx,
-  playMistakeSfx,
-  playLaunchSfx,
-  playClashSfx,
-  playVictorySfx,
-  playDefeatSfx,
-} from '@/lib/audio';
+import { playSuccessSfx, playLaunchSfx, playClashSfx, playVictorySfx } from '@/lib/audio';
 
 export interface SoundSettings {
   sfxEnabled: boolean;
@@ -43,11 +36,9 @@ export const useSounds = () => {
 
   return {
     playSuccess: sfx(playSuccessSfx),
-    playMistake: sfx(playMistakeSfx),
     playLaunch: sfx(playLaunchSfx),
     playClash: sfx(playClashSfx),
     playVictory: sfx(playVictorySfx),
-    playDefeat: sfx(playDefeatSfx),
     soundSettings: settings,
     updateSoundSettings,
   };

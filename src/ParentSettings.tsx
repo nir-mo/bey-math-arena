@@ -116,8 +116,9 @@ export const ParentSettings = ({
         <section className="bg-card rounded-2xl p-6 shadow-card">
           <h2 className="text-xl font-bold mb-4">Math Operations</h2>
           <p className="text-sm text-muted-foreground mb-4">
-            Used in the battle charge questions. This sets the base difficulty — questions automatically
-            get harder (bigger numbers, longer equations) against later opponents.
+            Used in the battle charge questions (always two numbers, never a negative result).
+            Numbers start small (up to 5) and grow very gently from opponent to opponent, up to the
+            max set below. Later opponents also award more launch power per correct answer.
           </p>
           <div className="flex flex-wrap gap-3">
             {(['addition', 'subtraction', 'multiplication', 'division'] as Operation[]).map(op => (
@@ -173,6 +174,7 @@ export const ParentSettings = ({
           <h2 className="text-xl font-bold mb-4">Questions per Battle</h2>
           <p className="text-sm text-muted-foreground mb-4">
             Each correct answer adds launch power. More questions = more math practice per battle.
+            Rematches against an already-beaten opponent ask one extra question.
           </p>
           <input
             type="number"

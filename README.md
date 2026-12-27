@@ -1,12 +1,18 @@
 # Bey Math Arena 🌀
 
-Build your own beyblade, travel Bey Island, and battle 13 opponents — but first,
+Build your own beyblade, travel Bey Island, and battle 21 opponents — but first,
 charge your launch by solving math questions! Correct answers add spin power;
 parts, math, and a bit of luck decide every battle.
 
-- Start with 300 Bey Points: **+50** per win, **−20** per loss.
-- Buy and equip blades, discs, and tips in the Workshop.
-- Questions automatically get harder against later opponents (and charge more).
+Designed confidence-first: losing never costs points, questions start tiny and
+grow very gently, and good math can beat a stronger beyblade.
+
+- Start with 300 Bey Points. Stronger opponents pay more: first victories pay
+  30–130 BP, rematches pay 10–50 BP and ask one extra question — so farming the
+  weakest enemy is always the worst deal, and moving forward always pays best.
+- Buy and equip blades, discs, and tips in the Workshop (19 parts).
+- Questions are two-number equations (+ and −, never negative) starting with
+  numbers up to 5, growing +2 per opponent up to the parent-set max (default 50).
 - Earn 2000 BP in total to challenge **Zeus** on Olympus.
 - Parent Settings (behind a parents-only gate): math operations, number range,
   questions per battle, sounds, reset.

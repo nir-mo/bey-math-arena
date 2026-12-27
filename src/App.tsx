@@ -4,7 +4,7 @@ import { ParentSettings } from '@/ParentSettings';
 import { BeyMap } from '@/beyblade/BeyMap';
 import { BeyWorkshop } from '@/beyblade/BeyWorkshop';
 import { BeyBattleScreen } from '@/beyblade/BeyBattleScreen';
-import { BeyOpponent, BeySlot, BEY_WIN_POINTS, BEY_LOSS_POINTS } from '@/beyblade/data';
+import { BeyOpponent, BeySlot, beyOpponents, winPoints } from '@/beyblade/data';
 import { useGameState } from '@/hooks/useGameState';
 import { useSounds } from '@/hooks/useSounds';
 
@@ -16,16 +16,21 @@ const App = () => {
   const game = useGameState();
   const sounds = useSounds();
 
-  const handleBattleEnd = (won: boolean) => {
+  // Stronger opponents pay more, first victories pay best, rematches ask one
+  // extra question. Losing never costs points.
+  const isRematch = opponent ? game.defeatedBeyOpponents.includes(opponent.id) : false;
+  const winReward = opponent
+    ? winPoints(Math.max(0, beyOpponents.findIndex(o => o.id === opponent.id)), !isRematch)
+    : 0;
+
+  const handleBattleEnd = (won: boolean, stars: number) => {
     if (!opponent) return;
-    if (won) {
-      game.defeatBeyOpponent(opponent.id);
-      game.addBeyPoints(BEY_WIN_POINTS);
-      sounds.playVictory();
-    } else {
-      game.addBeyPoints(-BEY_LOSS_POINTS);
-      sounds.playDefeat();
-    }
+    // Math stars count win or lose — the math effort is never wasted
+    game.recordBeyStars(opponent.id, stars);
+    if (!won) return;
+    game.addBeyPoints(winReward);
+    game.defeatBeyOpponent(opponent.id);
+    sounds.playVictory();
   };
 
   const handleBuy = (slot: BeySlot, partId: string, price: number): boolean => {
@@ -40,6 +45,7 @@ const App = () => {
         <Home
           beyPoints={game.beyPoints}
           defeatedCount={game.defeatedBeyOpponents.length}
+          ownedPartsCount={game.ownedBeyParts.length}
           equippedBeyParts={game.equippedBeyParts}
           onNavigate={setScreen}
         />
@@ -49,6 +55,7 @@ const App = () => {
         <BeyMap
           beyPoints={game.beyPoints}
           beyPointsEarned={game.beyPointsEarned}
+          beyStars={game.beyStars}
           defeatedBeyOpponents={game.defeatedBeyOpponents}
           equippedBeyParts={game.equippedBeyParts}
           onSelectOpponent={o => {
@@ -76,13 +83,14 @@ const App = () => {
           opponent={opponent}
           equippedBeyParts={game.equippedBeyParts}
           settings={game.settings}
+          winReward={winReward}
+          isRematch={isRematch}
           onBattleEnd={handleBattleEnd}
           onBack={() => {
             setOpponent(null);
             setScreen('map');
           }}
           onPlaySuccess={sounds.playSuccess}
-          onPlayMistake={sounds.playMistake}
           onPlayLaunch={sounds.playLaunch}
           onPlayClash={sounds.playClash}
         />

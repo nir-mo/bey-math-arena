@@ -46,10 +46,6 @@ export const playSuccessSfx = (volume: number) =>
     tone(ctx, t0 + 0.12, 'triangle', 880, 880, 0.2, volume * 0.5);
   });
 
-// Soft low buzz for a wrong answer
-export const playMistakeSfx = (volume: number) =>
-  withContext((ctx, t0) => tone(ctx, t0, 'square', 160, 110, 0.3, volume * 0.25));
-
 // Rising rip-cord whoosh for the launch
 export const playLaunchSfx = (volume: number) =>
   withContext((ctx, t0) => tone(ctx, t0, 'sawtooth', 160, 950, 0.55, volume * 0.4));
@@ -82,11 +78,4 @@ export const playVictorySfx = (volume: number) =>
     [523, 659, 784, 1047].forEach((freq, i) =>
       tone(ctx, t0 + i * 0.13, 'triangle', freq, freq, 0.22, volume * 0.5),
     );
-  });
-
-// Sad descending womp on defeat
-export const playDefeatSfx = (volume: number) =>
-  withContext((ctx, t0) => {
-    tone(ctx, t0, 'sine', 300, 120, 0.6, volume * 0.5);
-    tone(ctx, t0 + 0.25, 'sine', 180, 80, 0.5, volume * 0.4);
   });

@@ -2,8 +2,14 @@
 
 export const LUCK_MAX = 6; // each side rolls 0..LUCK_MAX
 
-// Harder opponents ask harder questions, so each correct answer charges more
-export const chargePerCorrect = (tier: number): number => 3 + Math.floor(tier / 4);
+// Each correct answer charges more against harder opponents, so good math can
+// topple a stronger beyblade even before the parts catch up.
+export const chargePerCorrect = (tier: number): number => 3 + Math.floor(tier / 2);
+
+// Map stars are earned by math alone — the share of charge questions answered
+// correctly, win or lose. 3 stars = perfect math at that location.
+export const starsFor = (correct: number, total: number): number =>
+  total > 0 ? Math.round((3 * correct) / total) : 0;
 
 export interface BattleResult {
   playerScore: number;
