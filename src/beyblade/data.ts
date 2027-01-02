@@ -658,13 +658,18 @@ export const beyOpponents: BeyOpponent[] = [
 
 // Questions start with small numbers and grow very gently toward the parent-set
 // max: up to 5 on the first opponent, +2 per opponent, capped at the parent's range.
-// By the Upside-Down Worlds (tier 66+) difficulty steps up in structure
-// instead of size: two-step equations like (a + b) - c.
-export const equationTerms = (tier: number): 2 | 3 => (tier >= 66 ? 3 : 2);
+// By the Upside-Down Worlds (tier 66+) each question is randomly a one-step
+// equation (normal numbers) or a two-step one like (a + b) - c (small numbers).
+export const equationTerms = (tier: number, rng: () => number = Math.random): 2 | 3 =>
+  tier >= 66 && rng() < 0.5 ? 3 : 2;
 
-export const questionRange = (tier: number, base: [number, number]): [number, number] => {
-  // Two-step tiers use small per-term numbers so the running total stays friendly
-  const cap = equationTerms(tier) === 3 ? 15 : 5 + tier * 2;
+export const questionRange = (
+  tier: number,
+  base: [number, number],
+  terms: 2 | 3 = 2,
+): [number, number] => {
+  // Two-step questions use small per-term numbers so the running total stays friendly
+  const cap = terms === 3 ? 15 : 5 + tier * 2;
   return [base[0], Math.min(base[1], Math.max(base[0], cap))];
 };
 

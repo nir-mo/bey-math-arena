@@ -68,24 +68,26 @@ export const BeyBattleScreen = ({
   // Later opponents use bigger numbers and reward more charge per correct answer
   const tier = Math.max(0, beyOpponents.findIndex(o => o.id === opponent.id));
   const perCorrect = chargePerCorrect(tier);
-  const range = questionRange(tier, settings.beyNumberRange);
 
   const later = (fn: () => void, ms: number) => {
     timersRef.current.push(window.setTimeout(fn, ms));
   };
 
   const newQuestion = useCallback(() => {
-    // One blank always; late tiers get a third term. Never negative results.
+    // One blank always; late tiers randomly add a third term (with smaller
+    // numbers). Never negative results.
+    const terms = equationTerms(tier);
+    const range = questionRange(tier, settings.beyNumberRange, terms);
     const eq = generateBattleEquation({
       operations: settings.beyOperations,
-      equationLength: equationTerms(tier),
+      equationLength: terms,
       numberRange: range,
       maxBlanks: 1,
     });
     setEquation(eq);
     setOptions(generateNumberCards([eq.blanks[0].correctValue], range, 4));
     setPicked(null);
-  }, [settings.beyOperations, tier, range[0], range[1]]);
+  }, [settings.beyOperations, tier, settings.beyNumberRange[0], settings.beyNumberRange[1]]);
 
   const startCharge = () => {
     setQIndex(0);
