@@ -63,6 +63,11 @@ export const beyParts: BeyPart[] = [
   { id: 'blade-rex', name: 'Rex Crusher', slot: 'blade', power: 30, price: 2400, color: '#16a34a', motif: '🦖', teeth: 28 },
   { id: 'blade-skull', name: 'Skull Slasher', slot: 'blade', power: 34, price: 3200, color: '#e2e8f0', motif: '💀', teeth: 30 },
   { id: 'blade-legend', name: 'Legend Excalibur', slot: 'blade', power: 38, price: 4500, color: '#fde047', motif: '⚔️', teeth: 32 },
+  // Upside-Down Worlds gear
+  { id: 'blade-tsunami', name: 'Tsunami Jaw', slot: 'blade', power: 42, price: 5500, color: '#0ea5e9', motif: '🌊', teeth: 34 },
+  { id: 'blade-frostbite', name: 'Frostbite Saber', slot: 'blade', power: 47, price: 7000, color: '#a5f3fc', motif: '🧊', teeth: 36 },
+  { id: 'blade-nightmare', name: 'Nightmare Edge', slot: 'blade', power: 52, price: 9000, color: '#312e81', motif: '🌚', teeth: 38 },
+  { id: 'blade-eternity', name: 'Eternity Blade', slot: 'blade', power: 58, price: 12000, color: '#fde68a', motif: '♾️', teeth: 40 },
   // Forge Discs (Defense)
   { id: 'disc-light', name: 'Light Disc', slot: 'disc', power: 2, price: 0, color: '#9ca3af', motif: '🪶' },
   { id: 'disc-stone', name: 'Stone Disc', slot: 'disc', power: 3, price: 40, color: '#a8a29e', motif: '🪨' },
@@ -80,6 +85,11 @@ export const beyParts: BeyPart[] = [
   { id: 'disc-fossil', name: 'Fossil Disc', slot: 'disc', power: 26, price: 2400, color: '#d6b98c', motif: '🦴' },
   { id: 'disc-ghost', name: 'Ghost Disc', slot: 'disc', power: 30, price: 3200, color: '#64748b', motif: '👻' },
   { id: 'disc-aegis', name: 'Legend Aegis', slot: 'disc', power: 34, price: 4500, color: '#fbbf24', motif: '🏆' },
+  // Upside-Down Worlds gear
+  { id: 'disc-coral', name: 'Coral Disc', slot: 'disc', power: 38, price: 5500, color: '#f472b6', motif: '🐚' },
+  { id: 'disc-jungle', name: 'Jungle Disc', slot: 'disc', power: 42, price: 7000, color: '#16a34a', motif: '🌴' },
+  { id: 'disc-bigtop', name: 'Big Top Disc', slot: 'disc', power: 47, price: 9000, color: '#dc2626', motif: '🎪' },
+  { id: 'disc-mirror', name: 'Mirror Disc', slot: 'disc', power: 52, price: 12000, color: '#e2e8f0', motif: '🪞' },
   // Performance Tips (Stamina)
   { id: 'tip-point', name: 'Point Tip', slot: 'tip', power: 2, price: 0, color: '#22c55e', motif: '📍' },
   { id: 'tip-bounce', name: 'Bounce Tip', slot: 'tip', power: 3, price: 40, color: '#84cc16', motif: '🏀' },
@@ -97,6 +107,11 @@ export const beyParts: BeyPart[] = [
   { id: 'tip-raptor', name: 'Raptor Tip', slot: 'tip', power: 26, price: 2400, color: '#22c55e', motif: '🦕' },
   { id: 'tip-phantom', name: 'Phantom Tip', slot: 'tip', power: 30, price: 3200, color: '#818cf8', motif: '🕸️' },
   { id: 'tip-omega', name: 'Omega Tip', slot: 'tip', power: 34, price: 4500, color: '#f8fafc', motif: '🌀' },
+  // Upside-Down Worlds gear
+  { id: 'tip-iceberg', name: 'Iceberg Tip', slot: 'tip', power: 38, price: 5500, color: '#a5f3fc', motif: '❄️' },
+  { id: 'tip-piston', name: 'Piston Tip', slot: 'tip', power: 42, price: 7000, color: '#6b7280', motif: '🔩' },
+  { id: 'tip-dream', name: 'Dream Tip', slot: 'tip', power: 47, price: 9000, color: '#818cf8', motif: '💤' },
+  { id: 'tip-royal', name: 'Royal Tip', slot: 'tip', power: 52, price: 12000, color: '#fbbf24', motif: '👑' },
 ];
 
 export const beyOpponents: BeyOpponent[] = [
