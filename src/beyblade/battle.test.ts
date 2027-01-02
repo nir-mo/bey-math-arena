@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { resolveBattle, chargePerCorrect, starsFor, LUCK_MAX } from './battle';
-import { beyParts, beyOpponents, equationTerms, partsPower, isBeyOpponentUnlocked, questionRange, winPoints, STARTER_PARTS, SLOT_INFO, BeySlot } from './data';
+import { beyParts, beyOpponents, partsPower, isBeyOpponentUnlocked, questionRange, winPoints, STARTER_PARTS, SLOT_INFO, BeySlot } from './data';
 
 describe('resolveBattle', () => {
   it('ties go to the player', () => {
@@ -62,20 +62,6 @@ describe('difficulty scaling', () => {
     expect(questionRange(0, [20, 50])).toEqual([20, 20]); // min respected
   });
 
-  it('Upside-Down Worlds randomly mix one-step and two-step equations', () => {
-    // Below tier 66: always two terms, no matter the roll
-    expect(equationTerms(0, () => 0)).toBe(2);
-    expect(equationTerms(65, () => 0)).toBe(2);
-    // Tier 66+: the roll decides
-    expect(equationTerms(66, () => 0.2)).toBe(3);
-    expect(equationTerms(66, () => 0.8)).toBe(2);
-  });
-
-  it('two-step questions use smaller per-term numbers', () => {
-    expect(questionRange(66, [0, 50], 3)).toEqual([0, 15]);
-    expect(questionRange(66, [0, 50], 2)).toEqual([0, 50]); // one-step keeps normal size
-    expect(questionRange(66, [20, 50], 3)).toEqual([20, 20]); // parent min respected
-  });
 
   it('later opponents charge more per correct answer', () => {
     expect(chargePerCorrect(0)).toBe(3);

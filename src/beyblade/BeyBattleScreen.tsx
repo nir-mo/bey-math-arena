@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { BeyTop } from './BeyTop';
-import { BeyOpponent, beyOpponents, equationTerms, getBeyPart, partsPower, questionRange } from './data';
+import { BeyOpponent, beyOpponents, getBeyPart, partsPower, questionRange } from './data';
 import { BeyEquipped, GameSettings } from '@/hooks/useGameState';
 import {
   generateBattleEquation,
@@ -74,13 +74,11 @@ export const BeyBattleScreen = ({
   };
 
   const newQuestion = useCallback(() => {
-    // One blank always; late tiers randomly add a third term (with smaller
-    // numbers). Never negative results.
-    const terms = equationTerms(tier);
-    const range = questionRange(tier, settings.beyNumberRange, terms);
+    // Always two terms, one blank; the generator never produces negative results
+    const range = questionRange(tier, settings.beyNumberRange);
     const eq = generateBattleEquation({
       operations: settings.beyOperations,
-      equationLength: terms,
+      equationLength: 2,
       numberRange: range,
       maxBlanks: 1,
     });
