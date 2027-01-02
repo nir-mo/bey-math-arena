@@ -58,6 +58,13 @@
 }
 .bey-victory { animation: bey-victory 1.2s ease-in-out infinite; }
 
+/* Map warriors idle: gentle bounce + sway, staggered per node */
+@keyframes bey-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+.bey-bob { animation: bey-bob 2.2s ease-in-out infinite; }
+
 @keyframes bey-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }

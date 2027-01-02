@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { resolveBattle, chargePerCorrect, starsFor, LUCK_MAX } from './battle';
-import { beyParts, beyOpponents, partsPower, isBeyOpponentUnlocked, questionRange, winPoints, STARTER_PARTS, SLOT_INFO, BeySlot } from './data';
+import { beyParts, beyOpponents, equationTerms, partsPower, isBeyOpponentUnlocked, questionRange, winPoints, STARTER_PARTS, SLOT_INFO, BeySlot } from './data';
 
 describe('resolveBattle', () => {
   it('ties go to the player', () => {
@@ -62,10 +62,16 @@ describe('difficulty scaling', () => {
     expect(questionRange(0, [20, 50])).toEqual([20, 20]); // min respected
   });
 
+  it('Upside-Down Worlds switch to two-step equations', () => {
+    expect(equationTerms(0)).toBe(2);
+    expect(equationTerms(65)).toBe(2);
+    expect(equationTerms(66)).toBe(3);
+  });
+
   it('later opponents charge more per correct answer', () => {
     expect(chargePerCorrect(0)).toBe(3);
     expect(chargePerCorrect(4)).toBe(5);
-    expect(chargePerCorrect(beyOpponents.length - 1)).toBe(25);
+    expect(chargePerCorrect(beyOpponents.length - 1)).toBe(55);
   });
 
   it('stronger opponents pay more, and the weakest rematch pays least of all', () => {
@@ -124,10 +130,24 @@ describe('opponent unlocking', () => {
   });
 
   it('Chaos Dragon God needs 5000 lifetime BP on top of the path', () => {
+    const idx = beyOpponents.findIndex(o => o.id === 'chaos-dragon-god');
+    const pathDone = [beyOpponents[idx - 1].id];
+    expect(isBeyOpponentUnlocked(idx, pathDone, 4999)).toBe(false);
+    expect(isBeyOpponentUnlocked(idx, pathDone, 5000)).toBe(true);
+  });
+
+  it('Omega Overlord needs 10000 lifetime BP on top of the path', () => {
+    const idx = beyOpponents.findIndex(o => o.id === 'omega-overlord');
+    const pathDone = [beyOpponents[idx - 1].id];
+    expect(isBeyOpponentUnlocked(idx, pathDone, 9999)).toBe(false);
+    expect(isBeyOpponentUnlocked(idx, pathDone, 10000)).toBe(true);
+  });
+
+  it('Eternity Emperor is the final boss and needs 20000 lifetime BP', () => {
     const lastIndex = beyOpponents.length - 1;
-    expect(beyOpponents[lastIndex].id).toBe('chaos-dragon-god');
+    expect(beyOpponents[lastIndex].id).toBe('eternity-emperor');
     const pathDone = [beyOpponents[lastIndex - 1].id];
-    expect(isBeyOpponentUnlocked(lastIndex, pathDone, 4999)).toBe(false);
-    expect(isBeyOpponentUnlocked(lastIndex, pathDone, 5000)).toBe(true);
+    expect(isBeyOpponentUnlocked(lastIndex, pathDone, 19999)).toBe(false);
+    expect(isBeyOpponentUnlocked(lastIndex, pathDone, 20000)).toBe(true);
   });
 });

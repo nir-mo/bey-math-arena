@@ -18,11 +18,14 @@ interface BeyMapProps {
   onBack: () => void;
 }
 
-// Map canvas is 100 wide x 740 tall (viewBox units). The original world uses
-// y 0..340 (tropical island up to Olympus); the Sky World beyond Zeus uses
+// Map canvas is 100 wide x 1680 tall (viewBox units). The original world uses
+// y 0..340 (tropical island up to Olympus); everything beyond Zeus uses
 // negative y up to -SKY: Storm Clouds → Rainbow Kingdom → Outer Space →
-// Cyber Planet → Chaos Realm.
-const SKY = 400;
+// Cyber Planet → Chaos Realm → Crystal Caverns → Dino Dimension →
+// Spooky Hollow → Realm of Legends → Coral Abyss → Jungle of Giants →
+// Frozen Fortress → Circus of Chaos → Gear Works → Dream Dungeon →
+// Mirror Maze → Eternity Throne.
+const SKY = 1340;
 const MAP_H = 340 + SKY;
 // viewBox y → CSS top % for absolutely-positioned overlays
 const yPct = (y: number) => ((y + SKY) / MAP_H) * 100;
@@ -76,6 +79,68 @@ const NODE_POS: Record<string, { x: number; y: number }> = {
   'cosmo-kraken': { x: 78, y: -324 },
   'oni-emperor': { x: 50, y: -342 },
   'chaos-dragon-god': { x: 50, y: -372 },
+  // Lost Realms (beyond Chaos)
+  'gem-golem': { x: 26, y: -392 },
+  'cave-bat': { x: 60, y: -402 },
+  'mushroom-monk': { x: 80, y: -416 },
+  'crystal-seer': { x: 48, y: -428 },
+  'geode-giant': { x: 24, y: -442 },
+  'bronto-bruiser': { x: 46, y: -464 },
+  'croco-crusher': { x: 76, y: -476 },
+  'bone-baron': { x: 50, y: -490 },
+  'ptero-pilot': { x: 24, y: -502 },
+  'volcano-rex': { x: 56, y: -514 },
+  'ghost-captain': { x: 78, y: -534 },
+  'pumpkin-prince': { x: 48, y: -546 },
+  'vampire-viper': { x: 22, y: -558 },
+  'zombie-zebra': { x: 46, y: -572 },
+  'skeleton-samurai': { x: 72, y: -584 },
+  'mer-king': { x: 50, y: -604 },
+  'flame-phoenix': { x: 24, y: -618 },
+  'trident-titan': { x: 70, y: -630 },
+  'infinity-knight': { x: 46, y: -644 },
+  'omega-overlord': { x: 50, y: -682 },
+  // Upside-Down Worlds (beyond Omega)
+  'dolphin-dasher': { x: 26, y: -722 },
+  'puffer-puncher': { x: 58, y: -734 },
+  'squid-squire': { x: 78, y: -748 },
+  'whale-warlord': { x: 46, y: -762 },
+  'lobster-legend': { x: 24, y: -776 },
+  'monkey-mischief': { x: 48, y: -800 },
+  'giraffe-general': { x: 76, y: -812 },
+  'rhino-rampage': { x: 50, y: -826 },
+  'panther-prowler': { x: 24, y: -838 },
+  'elephant-emperor': { x: 56, y: -852 },
+  'penguin-punisher': { x: 78, y: -878 },
+  'snowman-sniper': { x: 48, y: -890 },
+  'elk-enforcer': { x: 22, y: -902 },
+  'ice-golem': { x: 46, y: -916 },
+  'polar-paladin': { x: 72, y: -930 },
+  'juggler-jinx': { x: 50, y: -956 },
+  'clown-crusher': { x: 24, y: -968 },
+  'magician-max': { x: 70, y: -980 },
+  'puppet-master': { x: 46, y: -994 },
+  'ringmaster': { x: 26, y: -1008 },
+  'wrench-wrecker': { x: 56, y: -1034 },
+  'magnet-menace': { x: 78, y: -1046 },
+  'spring-spinner': { x: 48, y: -1060 },
+  'bolt-bruiser': { x: 22, y: -1072 },
+  'gear-golem': { x: 52, y: -1086 },
+  'sleep-walker': { x: 76, y: -1112 },
+  'nightmare-knight': { x: 48, y: -1124 },
+  'snooze-sorcerer': { x: 24, y: -1136 },
+  'dream-eater': { x: 50, y: -1150 },
+  'star-bandit': { x: 74, y: -1164 },
+  'mirror-mimic': { x: 48, y: -1190 },
+  'puzzle-phantom': { x: 22, y: -1202 },
+  'dice-duke': { x: 56, y: -1216 },
+  'joker-jack': { x: 78, y: -1228 },
+  'chess-champion': { x: 48, y: -1242 },
+  'time-titan': { x: 26, y: -1268 },
+  'swan-sovereign': { x: 60, y: -1280 },
+  'elf-eternal': { x: 78, y: -1294 },
+  'crown-prince': { x: 46, y: -1306 },
+  'eternity-emperor': { x: 50, y: -1330 },
 };
 
 const DECOR: { emoji: string; x: number; y: number; size: number }[] = [
@@ -126,7 +191,58 @@ const DECOR: { emoji: string; x: number; y: number; size: number }[] = [
   { emoji: '💫', x: 18, y: -302, size: 18 },
   { emoji: '🐉', x: 26, y: -360, size: 24 },
   { emoji: '👑', x: 72, y: -364, size: 20 },
-  { emoji: '🔥', x: 50, y: -388, size: 20 },
+  // Crystal Caverns
+  { emoji: '💎', x: 12, y: -400, size: 18 },
+  { emoji: '⛏️', x: 86, y: -430, size: 18 },
+  { emoji: '✨', x: 68, y: -446, size: 16 },
+  // Dino Dimension
+  { emoji: '🦴', x: 14, y: -470, size: 18 },
+  { emoji: '🌴', x: 84, y: -494, size: 22 },
+  { emoji: '🥚', x: 78, y: -510, size: 16 },
+  { emoji: '🌋', x: 12, y: -516, size: 24 },
+  // Spooky Hollow
+  { emoji: '🕸️', x: 14, y: -538, size: 18 },
+  { emoji: '🪦', x: 24, y: -580, size: 18 },
+  { emoji: '🕯️', x: 82, y: -568, size: 16 },
+  // Realm of Legends
+  { emoji: '🏛️', x: 16, y: -608, size: 20 },
+  { emoji: '🌊', x: 82, y: -614, size: 18 },
+  { emoji: '⚡', x: 22, y: -652, size: 16 },
+  { emoji: '🌟', x: 78, y: -648, size: 16 },
+  { emoji: '🏆', x: 50, y: -704, size: 22 },
+  // Coral Abyss
+  { emoji: '🐚', x: 14, y: -730, size: 16 },
+  { emoji: '🌊', x: 84, y: -742, size: 18 },
+  { emoji: '⚓', x: 16, y: -766, size: 18 },
+  // Jungle of Giants
+  { emoji: '🍌', x: 14, y: -806, size: 16 },
+  { emoji: '🌴', x: 84, y: -830, size: 22 },
+  { emoji: '🦜', x: 16, y: -846, size: 18 },
+  // Frozen Fortress
+  { emoji: '🏔️', x: 86, y: -900, size: 22 },
+  { emoji: '❄️', x: 14, y: -886, size: 16 },
+  { emoji: '⛸️', x: 80, y: -924, size: 16 },
+  // Circus of Chaos
+  { emoji: '🎈', x: 14, y: -962, size: 18 },
+  { emoji: '🎟️', x: 82, y: -1000, size: 16 },
+  { emoji: '🎠', x: 18, y: -1000, size: 20 },
+  // Gear Works
+  { emoji: '🔋', x: 16, y: -1040, size: 16 },
+  { emoji: '🔨', x: 84, y: -1066, size: 16 },
+  { emoji: '💡', x: 18, y: -1082, size: 14 },
+  // Dream Dungeon
+  { emoji: '🌜', x: 84, y: -1130, size: 18 },
+  { emoji: '💭', x: 16, y: -1122, size: 18 },
+  { emoji: '🌟', x: 80, y: -1156, size: 14 },
+  // Mirror Maze
+  { emoji: '🔷', x: 16, y: -1196, size: 16 },
+  { emoji: '✨', x: 82, y: -1210, size: 16 },
+  { emoji: '🔶', x: 20, y: -1238, size: 16 },
+  // Eternity Throne
+  { emoji: '🏛️', x: 14, y: -1274, size: 20 },
+  { emoji: '🕊️', x: 84, y: -1268, size: 16 },
+  { emoji: '✨', x: 72, y: -1318, size: 16 },
+  { emoji: '👑', x: 28, y: -1326, size: 18 },
 ];
 
 export const BeyMap = ({
@@ -258,6 +374,67 @@ export const BeyMap = ({
           <ellipse cx="50" cy="-355" rx="30" ry="11" fill="#581c87" />
           <ellipse cx="50" cy="-360" rx="24" ry="8" fill="#a21caf" />
           <ellipse cx="50" cy="-370" rx="16" ry="6" fill="#fbbf24" />
+          {/* Crystal Caverns */}
+          <ellipse cx="50" cy="-414" rx="42" ry="16" fill="#4c1d95" />
+          <ellipse cx="30" cy="-436" rx="22" ry="10" fill="#6d28d9" />
+          <ellipse cx="68" cy="-428" rx="20" ry="9" fill="#7c3aed" />
+          <polygon points="18,-420 22,-444 26,-420" fill="#c4b5fd" opacity="0.9" />
+          <polygon points="76,-438 80,-458 84,-438" fill="#a5f3fc" opacity="0.9" />
+          {/* Dino Dimension */}
+          <ellipse cx="50" cy="-486" rx="43" ry="16" fill="#14532d" />
+          <ellipse cx="30" cy="-506" rx="22" ry="10" fill="#15803d" />
+          <ellipse cx="66" cy="-512" rx="20" ry="9" fill="#16a34a" />
+          {/* Spooky Hollow */}
+          <ellipse cx="50" cy="-556" rx="42" ry="16" fill="#1e1b4b" />
+          <ellipse cx="32" cy="-576" rx="22" ry="10" fill="#312e81" />
+          <ellipse cx="68" cy="-584" rx="20" ry="9" fill="#3730a3" />
+          <circle cx="86" cy="-598" r="5" fill="#fef9c3" opacity="0.8" />
+          {/* Realm of Legends */}
+          <ellipse cx="50" cy="-624" rx="40" ry="15" fill="#92400e" />
+          <ellipse cx="34" cy="-642" rx="20" ry="9" fill="#d97706" />
+          <ellipse cx="64" cy="-648" rx="18" ry="8" fill="#fbbf24" />
+          {/* Omega throne */}
+          <ellipse cx="50" cy="-684" rx="18" ry="7" fill="#f8fafc" opacity="0.95" />
+          <ellipse cx="50" cy="-688" rx="12" ry="5" fill="#fde68a" />
+          {/* Coral Abyss (upside-down ocean) */}
+          <ellipse cx="50" cy="-744" rx="43" ry="17" fill="#0c4a6e" />
+          <ellipse cx="30" cy="-764" rx="22" ry="10" fill="#0e7490" />
+          <ellipse cx="68" cy="-756" rx="20" ry="9" fill="#06b6d4" />
+          <circle cx="14" cy="-750" r="1.6" fill="#bae6fd" opacity="0.8" />
+          <circle cx="88" cy="-768" r="1.2" fill="#bae6fd" opacity="0.8" />
+          {/* Jungle of Giants */}
+          <ellipse cx="50" cy="-820" rx="43" ry="17" fill="#14532d" />
+          <ellipse cx="30" cy="-840" rx="22" ry="10" fill="#15803d" />
+          <ellipse cx="66" cy="-846" rx="20" ry="9" fill="#22c55e" />
+          {/* Frozen Fortress */}
+          <ellipse cx="50" cy="-896" rx="43" ry="17" fill="#64748b" />
+          <ellipse cx="50" cy="-900" rx="40" ry="15" fill="#e2e8f0" />
+          <ellipse cx="32" cy="-916" rx="20" ry="9" fill="#f8fafc" />
+          <ellipse cx="66" cy="-922" rx="18" ry="8" fill="#cbd5e1" />
+          {/* Circus of Chaos */}
+          <ellipse cx="50" cy="-972" rx="42" ry="16" fill="#b91c1c" />
+          <ellipse cx="32" cy="-992" rx="22" ry="10" fill="#fecaca" />
+          <ellipse cx="64" cy="-998" rx="20" ry="9" fill="#ef4444" />
+          {/* Gear Works */}
+          <ellipse cx="50" cy="-1048" rx="42" ry="16" fill="#1e293b" stroke="#f59e0b" strokeWidth="0.8" />
+          <ellipse cx="30" cy="-1068" rx="20" ry="9" fill="#334155" stroke="#f59e0b" strokeWidth="0.6" />
+          <ellipse cx="66" cy="-1076" rx="18" ry="8" fill="#334155" stroke="#fbbf24" strokeWidth="0.6" />
+          {/* Dream Dungeon */}
+          <ellipse cx="50" cy="-1126" rx="42" ry="16" fill="#4338ca" />
+          <ellipse cx="32" cy="-1146" rx="22" ry="10" fill="#6d28d9" />
+          <ellipse cx="66" cy="-1152" rx="20" ry="9" fill="#a78bfa" />
+          {/* Mirror Maze */}
+          <ellipse cx="50" cy="-1204" rx="42" ry="16" fill="#94a3b8" />
+          <ellipse cx="50" cy="-1208" rx="38" ry="14" fill="#e2e8f0" stroke="#67e8f9" strokeWidth="0.8" />
+          <ellipse cx="32" cy="-1226" rx="20" ry="9" fill="#f8fafc" stroke="#67e8f9" strokeWidth="0.6" />
+          <ellipse cx="66" cy="-1232" rx="18" ry="8" fill="#cbd5e1" />
+          {/* Eternity Throne */}
+          <ellipse cx="50" cy="-1282" rx="40" ry="15" fill="#fde68a" />
+          <ellipse cx="34" cy="-1300" rx="20" ry="9" fill="#fef3c7" />
+          <ellipse cx="64" cy="-1304" rx="18" ry="8" fill="#fbbf24" />
+          {/* Eternity throne platform */}
+          <ellipse cx="50" cy="-1332" rx="18" ry="7" fill="#f8fafc" opacity="0.95" />
+          <ellipse cx="50" cy="-1336" rx="12" ry="5" fill="#fde68a" />
           {/* Trail */}
           <polyline
             points={beyOpponents.map(o => `${NODE_POS[o.id].x},${NODE_POS[o.id].y}`).join(' ')}
@@ -292,7 +469,7 @@ export const BeyMap = ({
               aria-label={opponent.name}
               onClick={() => setSelected(opponent)}
               className={cn(
-                'absolute -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 text-2xl',
+                'absolute -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 text-3xl',
                 'flex items-center justify-center transition-transform hover:scale-110 active:scale-95',
                 unlocked ? 'bg-white/90 border-white' : 'bg-black/40 border-white/30',
                 defeated && 'border-yellow-400',
@@ -303,7 +480,16 @@ export const BeyMap = ({
                 boxShadow: unlocked ? `0 0 14px ${opponent.color}` : undefined,
               }}
             >
-              {unlocked ? opponent.emoji : <Lock className="w-5 h-5 text-white/70" />}
+              {unlocked ? (
+                <span
+                  className="bey-bob inline-block drop-shadow pointer-events-none"
+                  style={{ animationDelay: `${(i % 5) * -0.45}s` }}
+                >
+                  {opponent.emoji}
+                </span>
+              ) : (
+                <Lock className="w-5 h-5 text-white/70" />
+              )}
               {defeated && <span className="absolute -top-1.5 -right-1.5 text-sm">🏆</span>}
               {(beyStars[opponent.id] ?? 0) > 0 && (
                 <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 text-[10px] whitespace-nowrap drop-shadow">
@@ -357,7 +543,11 @@ export const BeyMap = ({
                 boxShadow: selectedUnlocked ? `0 0 14px ${selected.color}` : undefined,
               }}
             >
-              {selectedUnlocked ? selected.emoji : '❓'}
+              {selectedUnlocked ? (
+                <span className="bey-float inline-block">{selected.emoji}</span>
+              ) : (
+                '❓'
+              )}
             </div>
             <div className="flex-1 min-w-0">
               <div className="font-black text-lg">{selectedUnlocked ? selected.name : '???'}</div>

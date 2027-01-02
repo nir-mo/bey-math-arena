@@ -58,6 +58,11 @@ export const beyParts: BeyPart[] = [
   { id: 'blade-eclipse', name: 'Dark Eclipse', slot: 'blade', power: 18, price: 950, color: '#334155', motif: '🌑', teeth: 21 },
   { id: 'blade-supernova', name: 'Supernova', slot: 'blade', power: 20, price: 1100, color: '#fb923c', motif: '☀️', teeth: 22 },
   { id: 'blade-zeus', name: 'Zeus Bolt', slot: 'blade', power: 23, price: 1500, color: '#facc15', motif: '⚡', teeth: 24 },
+  // Lost Realms gear
+  { id: 'blade-crystal', name: 'Crystal Fang', slot: 'blade', power: 26, price: 1800, color: '#a78bfa', motif: '💎', teeth: 26 },
+  { id: 'blade-rex', name: 'Rex Crusher', slot: 'blade', power: 30, price: 2400, color: '#16a34a', motif: '🦖', teeth: 28 },
+  { id: 'blade-skull', name: 'Skull Slasher', slot: 'blade', power: 34, price: 3200, color: '#e2e8f0', motif: '💀', teeth: 30 },
+  { id: 'blade-legend', name: 'Legend Excalibur', slot: 'blade', power: 38, price: 4500, color: '#fde047', motif: '⚔️', teeth: 32 },
   // Forge Discs (Defense)
   { id: 'disc-light', name: 'Light Disc', slot: 'disc', power: 2, price: 0, color: '#9ca3af', motif: '🪶' },
   { id: 'disc-stone', name: 'Stone Disc', slot: 'disc', power: 3, price: 40, color: '#a8a29e', motif: '🪨' },
@@ -70,6 +75,11 @@ export const beyParts: BeyPart[] = [
   { id: 'disc-diamond', name: 'Diamond Disc', slot: 'disc', power: 14, price: 650, color: '#67e8f9', motif: '💠' },
   { id: 'disc-infinity', name: 'Infinity Disc', slot: 'disc', power: 17, price: 900, color: '#0f766e', motif: '♾️' },
   { id: 'disc-olympus', name: 'Olympus Disc', slot: 'disc', power: 20, price: 1500, color: '#fef08a', motif: '🏛️' },
+  // Lost Realms gear
+  { id: 'disc-geode', name: 'Geode Disc', slot: 'disc', power: 23, price: 1800, color: '#7c3aed', motif: '🪨' },
+  { id: 'disc-fossil', name: 'Fossil Disc', slot: 'disc', power: 26, price: 2400, color: '#d6b98c', motif: '🦴' },
+  { id: 'disc-ghost', name: 'Ghost Disc', slot: 'disc', power: 30, price: 3200, color: '#64748b', motif: '👻' },
+  { id: 'disc-aegis', name: 'Legend Aegis', slot: 'disc', power: 34, price: 4500, color: '#fbbf24', motif: '🏆' },
   // Performance Tips (Stamina)
   { id: 'tip-point', name: 'Point Tip', slot: 'tip', power: 2, price: 0, color: '#22c55e', motif: '📍' },
   { id: 'tip-bounce', name: 'Bounce Tip', slot: 'tip', power: 3, price: 40, color: '#84cc16', motif: '🏀' },
@@ -82,6 +92,11 @@ export const beyParts: BeyPart[] = [
   { id: 'tip-comet', name: 'Comet Tip', slot: 'tip', power: 14, price: 650, color: '#38bdf8', motif: '🌠' },
   { id: 'tip-storm', name: 'Storm Tip', slot: 'tip', power: 17, price: 900, color: '#8b5cf6', motif: '🌪️' },
   { id: 'tip-lightning', name: 'Lightning Tip', slot: 'tip', power: 20, price: 1500, color: '#facc15', motif: '🌩️' },
+  // Lost Realms gear
+  { id: 'tip-crystal', name: 'Crystal Tip', slot: 'tip', power: 23, price: 1800, color: '#a5f3fc', motif: '🔮' },
+  { id: 'tip-raptor', name: 'Raptor Tip', slot: 'tip', power: 26, price: 2400, color: '#22c55e', motif: '🦕' },
+  { id: 'tip-phantom', name: 'Phantom Tip', slot: 'tip', power: 30, price: 3200, color: '#818cf8', motif: '🕸️' },
+  { id: 'tip-omega', name: 'Omega Tip', slot: 'tip', power: 34, price: 4500, color: '#f8fafc', motif: '🌀' },
 ];
 
 export const beyOpponents: BeyOpponent[] = [
@@ -323,6 +338,322 @@ export const beyOpponents: BeyOpponent[] = [
     defeatLine: 'Impossible... the universe bows to YOU!',
     requiresEarned: 5000,
   },
+  // === Beyond Chaos: the Lost Realms ===
+  // Crystal Caverns
+  {
+    id: 'gem-golem', name: 'Gem Golem', emoji: '💎', power: 138, color: '#a78bfa',
+    catchphrase: 'My crystals never crack!',
+    defeatLine: 'Shattered... like glass!',
+  },
+  {
+    id: 'cave-bat', name: 'Cave Bat', emoji: '🦇', power: 139, color: '#7c3aed',
+    catchphrase: 'Echo echo! You are in MY cave now!',
+    defeatLine: 'My echoes... faded out...',
+  },
+  {
+    id: 'mushroom-monk', name: 'Mushroom Monk', emoji: '🍄', power: 141, color: '#4ade80',
+    catchphrase: 'One punch of spore power!',
+    defeatLine: 'I am feeling mushy...',
+  },
+  {
+    id: 'crystal-seer', name: 'Crystal Seer', emoji: '🔮', power: 142, color: '#f0abfc',
+    catchphrase: 'I already saw your defeat in my crystal ball!',
+    defeatLine: 'I did not foresee THIS!',
+  },
+  {
+    id: 'geode-giant', name: 'Geode Giant', emoji: '🪨', power: 144, color: '#d6d3d1',
+    catchphrase: 'I am older than the mountains!',
+    defeatLine: 'Crumbled to pebbles...',
+  },
+  // Dino Dimension
+  {
+    id: 'bronto-bruiser', name: 'Bronto Bruiser', emoji: '🦕', power: 145, color: '#22c55e',
+    catchphrase: 'Stomp stomp! Feel the ground shake!',
+    defeatLine: 'That... bruised ME!',
+  },
+  {
+    id: 'croco-crusher', name: 'Croco Crusher', emoji: '🐊', power: 147, color: '#dc2626',
+    catchphrase: 'CHOMP! My jaws never let go!',
+    defeatLine: 'Snapped... by a spin!',
+  },
+  {
+    id: 'bone-baron', name: 'Bone Baron', emoji: '🦴', power: 148, color: '#d6b98c',
+    catchphrase: 'I have a bone to pick with you!',
+    defeatLine: 'Rattled to the bone...',
+  },
+  {
+    id: 'ptero-pilot', name: 'Ptero Pilot', emoji: '🦤', power: 150, color: '#94a3b8',
+    catchphrase: 'Attack from the sky! WHOOSH!',
+    defeatLine: 'Mayday! Going dooown!',
+  },
+  {
+    id: 'volcano-rex', name: 'Volcano Rex', emoji: '🌋', power: 151, color: '#f97316',
+    catchphrase: 'My flames melt steel beys!',
+    defeatLine: 'My fire... fizzled out!',
+  },
+  // Spooky Hollow
+  {
+    id: 'ghost-captain', name: 'Ghost Captain', emoji: '👻', power: 153, color: '#64748b',
+    catchphrase: 'All aboard my ghost ship... FOREVER!',
+    defeatLine: 'Abandon ship... I am sunk!',
+  },
+  {
+    id: 'pumpkin-prince', name: 'Pumpkin Prince', emoji: '🎃', power: 154, color: '#f59e0b',
+    catchphrase: 'Trick AND trick! No treats for you!',
+    defeatLine: 'I have been carved up!',
+  },
+  {
+    id: 'vampire-viper', name: 'Vampire Viper', emoji: '🧛', power: 156, color: '#1e293b',
+    catchphrase: 'I vant to drain your spin!',
+    defeatLine: 'Back to my coffin...',
+  },
+  {
+    id: 'zombie-zebra', name: 'Zombie Zebra', emoji: '🧟', power: 157, color: '#a3e635',
+    catchphrase: 'Braaains... I mean... SPIIINS!',
+    defeatLine: 'Back to my nap... forever...',
+  },
+  {
+    id: 'skeleton-samurai', name: 'Skeleton Samurai', emoji: '💀', power: 159, color: '#e2e8f0',
+    catchphrase: 'My blade never rests!',
+    defeatLine: 'I fall to pieces!',
+  },
+  // Realm of Legends
+  {
+    id: 'mer-king', name: 'Mer King', emoji: '🧜', power: 160, color: '#0ea5e9',
+    catchphrase: 'The ocean itself fights for me!',
+    defeatLine: 'Glub... the tide has turned!',
+  },
+  {
+    id: 'flame-phoenix', name: 'Flame Phoenix', emoji: '🔥', power: 162, color: '#fb923c',
+    catchphrase: 'I burn brighter with every battle!',
+    defeatLine: 'My ashes... scattered...',
+  },
+  {
+    id: 'trident-titan', name: 'Trident Titan', emoji: '🔱', power: 163, color: '#2563eb',
+    catchphrase: 'My trident commands the storm!',
+    defeatLine: 'My trident... dropped!',
+  },
+  {
+    id: 'infinity-knight', name: 'Infinity Knight', emoji: '⚔️', power: 165, color: '#38bdf8',
+    catchphrase: 'My sword cuts through time itself!',
+    defeatLine: 'Knighted... by a better blader!',
+  },
+  {
+    id: 'omega-overlord', name: 'Omega Overlord', emoji: '🌀', power: 166, color: '#fde047',
+    catchphrase: 'I created this arena — and I will end it!',
+    defeatLine: 'The arena... belongs to you now, champion!',
+    requiresEarned: 10000,
+  },
+  // === Beyond Omega: the Upside-Down Worlds ===
+  // Coral Abyss
+  {
+    id: 'dolphin-dasher', name: 'Dolphin Dasher', emoji: '🐬', power: 168, color: '#38bdf8',
+    catchphrase: 'Splash! Too slow to catch my waves!',
+    defeatLine: 'Flipped... by a landlubber!',
+  },
+  {
+    id: 'puffer-puncher', name: 'Puffer Puncher', emoji: '🐡', power: 170, color: '#fbbf24',
+    catchphrase: 'I blow up when I battle!',
+    defeatLine: 'Deflated... whoosh...',
+  },
+  {
+    id: 'squid-squire', name: 'Squid Squire', emoji: '🦑', power: 172, color: '#c084fc',
+    catchphrase: 'Ten arms of inky doom!',
+    defeatLine: 'I have inked my last...',
+  },
+  {
+    id: 'whale-warlord', name: 'Whale Warlord', emoji: '🐳', power: 174, color: '#0ea5e9',
+    catchphrase: 'I make waves BIG enough to sink you!',
+    defeatLine: 'A whale of a defeat...',
+  },
+  {
+    id: 'lobster-legend', name: 'Lobster Legend', emoji: '🦞', power: 176, color: '#ef4444',
+    catchphrase: 'My claws crush steel!',
+    defeatLine: 'I am boiled... beaten!',
+  },
+  // Jungle of Giants
+  {
+    id: 'monkey-mischief', name: 'Monkey Mischief', emoji: '🐒', power: 178, color: '#a16207',
+    catchphrase: 'Ook ook! Bet you cannot spin in a tree!',
+    defeatLine: 'No more monkeying around...',
+  },
+  {
+    id: 'giraffe-general', name: 'Giraffe General', emoji: '🦒', power: 180, color: '#facc15',
+    catchphrase: 'I see your every move from up here!',
+    defeatLine: 'That defeat was... neck and neck!',
+  },
+  {
+    id: 'rhino-rampage', name: 'Rhino Rampage', emoji: '🦏', power: 182, color: '#94a3b8',
+    catchphrase: 'CHARGE! Nothing stops my horn!',
+    defeatLine: 'Stopped... in my tracks!',
+  },
+  {
+    id: 'panther-prowler', name: 'Panther Prowler', emoji: '🐆', power: 184, color: '#f59e0b',
+    catchphrase: 'You never hear me coming!',
+    defeatLine: 'My prowl... grounded!',
+  },
+  {
+    id: 'elephant-emperor', name: 'Elephant Emperor', emoji: '🐘', power: 186, color: '#64748b',
+    catchphrase: 'I never forget a victory!',
+    defeatLine: 'I will never forget THIS defeat...',
+  },
+  // Frozen Fortress
+  {
+    id: 'penguin-punisher', name: 'Penguin Punisher', emoji: '🐧', power: 188, color: '#38bdf8',
+    catchphrase: 'Waddle you do against my ice slide?',
+    defeatLine: 'Slipped on my own ice...',
+  },
+  {
+    id: 'snowman-sniper', name: 'Snowman Sniper', emoji: '⛄', power: 190, color: '#e0f2fe',
+    catchphrase: 'My snowballs never miss!',
+    defeatLine: 'I am slush now...',
+  },
+  {
+    id: 'elk-enforcer', name: 'Elk Enforcer', emoji: '🦌', power: 192, color: '#b45309',
+    catchphrase: 'My antlers block every attack!',
+    defeatLine: 'De-horned... defeated!',
+  },
+  {
+    id: 'ice-golem', name: 'Ice Golem', emoji: '🧊', power: 194, color: '#a5f3fc',
+    catchphrase: 'Absolute zero chance you win!',
+    defeatLine: 'Cracked... and melting!',
+  },
+  {
+    id: 'polar-paladin', name: 'Polar Paladin', emoji: '🐻‍❄️', power: 196, color: '#f8fafc',
+    catchphrase: 'The frozen north fights with me!',
+    defeatLine: 'Hibernation time...',
+  },
+  // Circus of Chaos
+  {
+    id: 'juggler-jinx', name: 'Juggler Jinx', emoji: '🤹', power: 198, color: '#f472b6',
+    catchphrase: 'Can you keep up with THREE beys?',
+    defeatLine: 'Dropped the ball...',
+  },
+  {
+    id: 'clown-crusher', name: 'Clown Crusher', emoji: '🤡', power: 200, color: '#ef4444',
+    catchphrase: 'Honk honk! The joke is on you!',
+    defeatLine: 'My smile... upside down!',
+  },
+  {
+    id: 'magician-max', name: 'Magician Max', emoji: '🎩', power: 202, color: '#6366f1',
+    catchphrase: 'Now you see your bey... now you do not!',
+    defeatLine: 'My trick... backfired!',
+  },
+  {
+    id: 'puppet-master', name: 'Puppet Master', emoji: '🎭', power: 204, color: '#a855f7',
+    catchphrase: 'Dance, little blader, dance!',
+    defeatLine: 'My strings are cut!',
+  },
+  {
+    id: 'ringmaster', name: 'The Ringmaster', emoji: '🎪', power: 206, color: '#dc2626',
+    catchphrase: 'Welcome to the greatest defeat on earth!',
+    defeatLine: 'The show... is over...',
+  },
+  // Gear Works
+  {
+    id: 'wrench-wrecker', name: 'Wrench Wrecker', emoji: '🔧', power: 208, color: '#9ca3af',
+    catchphrase: 'Time to tighten up this battle!',
+    defeatLine: 'I have come loose...',
+  },
+  {
+    id: 'magnet-menace', name: 'Magnet Menace', emoji: '🧲', power: 210, color: '#e11d48',
+    catchphrase: 'You cannot resist my pull!',
+    defeatLine: 'My poles... reversed!',
+  },
+  {
+    id: 'spring-spinner', name: 'Spring Spinner', emoji: '🪀', power: 212, color: '#22d3ee',
+    catchphrase: 'I bounce back from everything!',
+    defeatLine: 'Sprung... my last spring!',
+  },
+  {
+    id: 'bolt-bruiser', name: 'Bolt Bruiser', emoji: '🔩', power: 214, color: '#6b7280',
+    catchphrase: 'I am built tougher than titanium!',
+    defeatLine: 'My bolts... rattled loose!',
+  },
+  {
+    id: 'gear-golem', name: 'Gear Golem', emoji: '⚙️', power: 216, color: '#475569',
+    catchphrase: 'My gears grind beys to dust!',
+    defeatLine: 'Jammed... shutting down...',
+  },
+  // Dream Dungeon
+  {
+    id: 'sleep-walker', name: 'Sleep Walker', emoji: '😴', power: 218, color: '#818cf8',
+    catchphrase: 'I win battles in my sleep!',
+    defeatLine: 'What a nightmare...',
+  },
+  {
+    id: 'nightmare-knight', name: 'Nightmare Knight', emoji: '🌚', power: 220, color: '#312e81',
+    catchphrase: 'Your sweetest dreams end here!',
+    defeatLine: 'Waking up... nooo!',
+  },
+  {
+    id: 'snooze-sorcerer', name: 'Snooze Sorcerer', emoji: '🌛', power: 222, color: '#c4b5fd',
+    catchphrase: 'Yawn... I will beat you before bedtime!',
+    defeatLine: 'Time for my forever nap...',
+  },
+  {
+    id: 'dream-eater', name: 'Dream Eater', emoji: '💤', power: 224, color: '#7c3aed',
+    catchphrase: 'I feast on beaten bladers’ dreams!',
+    defeatLine: 'I have lost my appetite...',
+  },
+  {
+    id: 'star-bandit', name: 'Star Bandit', emoji: '🌠', power: 226, color: '#fde047',
+    catchphrase: 'I stole the stars — your bey is next!',
+    defeatLine: 'Caught... red-handed!',
+  },
+  // Mirror Maze
+  {
+    id: 'mirror-mimic', name: 'Mirror Mimic', emoji: '🪞', power: 228, color: '#cbd5e1',
+    catchphrase: 'I copy your every spin!',
+    defeatLine: 'My reflection... shattered!',
+  },
+  {
+    id: 'puzzle-phantom', name: 'Puzzle Phantom', emoji: '🧩', power: 230, color: '#34d399',
+    catchphrase: 'You will never solve my maze!',
+    defeatLine: 'I am puzzled... how?!',
+  },
+  {
+    id: 'dice-duke', name: 'Dice Duke', emoji: '🎲', power: 232, color: '#f8fafc',
+    catchphrase: 'Luck is ALWAYS on my side!',
+    defeatLine: 'Snake eyes... I lose!',
+  },
+  {
+    id: 'joker-jack', name: 'Joker Jack', emoji: '🃏', power: 234, color: '#f43f5e',
+    catchphrase: 'I always have a card up my sleeve!',
+    defeatLine: 'You have called my bluff!',
+  },
+  {
+    id: 'chess-champion', name: 'Chess Champion', emoji: '♟️', power: 236, color: '#cbd5e1',
+    catchphrase: 'Checkmate in three spins!',
+    defeatLine: 'You... checkmated ME!',
+  },
+  // Eternity Throne
+  {
+    id: 'time-titan', name: 'Time Titan', emoji: '⏳', power: 238, color: '#f59e0b',
+    catchphrase: 'Your time is UP, little blader!',
+    defeatLine: 'Out of time... at last...',
+  },
+  {
+    id: 'swan-sovereign', name: 'Swan Sovereign', emoji: '🦢', power: 240, color: '#f1f5f9',
+    catchphrase: 'Grace and power — I have it all!',
+    defeatLine: 'My swan song...',
+  },
+  {
+    id: 'elf-eternal', name: 'Elf Eternal', emoji: '🧝', power: 242, color: '#4ade80',
+    catchphrase: 'I have trained for ten thousand years!',
+    defeatLine: 'Ten thousand years... undone!',
+  },
+  {
+    id: 'crown-prince', name: 'Crown Prince', emoji: '🤴', power: 244, color: '#fbbf24',
+    catchphrase: 'The throne is MINE by right!',
+    defeatLine: 'I bow... to the true heir!',
+  },
+  {
+    id: 'eternity-emperor', name: 'Eternity Emperor', emoji: '♾️', power: 246, color: '#fde68a',
+    catchphrase: 'I have never lost — not once in forever!',
+    defeatLine: 'Forever... has finally ended. Hail the champion!',
+    requiresEarned: 20000,
+  },
 ];
 
 // Questions start with small numbers and grow very gently toward the parent-set
@@ -331,6 +662,10 @@ export const questionRange = (tier: number, base: [number, number]): [number, nu
   base[0],
   Math.min(base[1], Math.max(base[0], 5 + tier * 2)),
 ];
+
+// By the Upside-Down Worlds (tier 66+) the number range has maxed out, so
+// difficulty steps up in structure instead: two-step equations like (a + b) - c.
+export const equationTerms = (tier: number): 2 | 3 => (tier >= 66 ? 3 : 2);
 
 export const isBeyOpponentUnlocked = (
   index: number,
