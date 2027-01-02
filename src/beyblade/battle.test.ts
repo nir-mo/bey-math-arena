@@ -68,6 +68,12 @@ describe('difficulty scaling', () => {
     expect(equationTerms(66)).toBe(3);
   });
 
+  it('two-step tiers use smaller per-term numbers', () => {
+    expect(questionRange(66, [0, 50])).toEqual([0, 15]);
+    expect(questionRange(100, [0, 50])).toEqual([0, 15]);
+    expect(questionRange(66, [20, 50])).toEqual([20, 20]); // parent min respected
+  });
+
   it('later opponents charge more per correct answer', () => {
     expect(chargePerCorrect(0)).toBe(3);
     expect(chargePerCorrect(4)).toBe(5);
